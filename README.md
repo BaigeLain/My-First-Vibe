@@ -20,6 +20,21 @@ python goldbach_lab.py
 
 素数程序内嵌 C# 源码，首次使用对应算法时调用本机 .NET Framework 64 位 csc.exe，在临时目录编译。缺少该编译器时，界面仅提供 Python 算法。哥德巴赫命令行程序只用 Python 标准库，无需图形界面。
 
+### 按需生成素数
+
+只需 [prime_stream.py](prime_stream.py) 和 Python 3.8 以上版本（含 3.8）。在同一目录下运行以下示例。
+
+```python
+from prime_stream import iter_primes, count_primes_in_range
+
+for p in iter_primes(10, 30):
+    print(p)  # 依次输出 11、13、17、19、23、29
+
+print(count_primes_in_range(10, 30))  # 6
+```
+
+两种接口都包含起点、排除终点。生成器按升序逐个返回素数，循环可以随时用 `break` 停止。它保留基础素数表，每次只筛一段，默认每段至多包含 262,144 个奇数。只需要总数时，计数接口直接统计每段的标记。直接运行 `python prime_stream.py` 会统计文件顶部 `START` 到 `END` 之间的素数个数。
+
 ### 实验一　到底省掉了哪些工作？
 
 先在素数界面设置相同的起点、终点和 Pool 进程数。建议先试 [1, 1000000)，从菜单底部的原始试除开始。默认不含终点，计算 π(10¹²) 时请填入 1 和 `10^12` 并勾选包含终点。可用 Esc 停止计算，预计超过 20 秒时界面会提醒。可导出 CSV。
