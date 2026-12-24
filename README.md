@@ -9,6 +9,12 @@ Offline experiments in prime counting and minimal Goldbach partitions. Python st
 
 这是已有算法的实现与对照实验。有限范围的验证不能证明哥德巴赫猜想。
 
+## 研究稿 · 素数子集与哥德巴赫分解
+
+[阅读两份研究稿和复核说明](research/goldbach/README.md) · [有限核验脚本](research/goldbach/Goldbach-Checks.cjs)
+
+如果一个素数子集在大量等差数列中都接近预期密度，它还能漏掉哪些偶数？两份研究稿分别讨论泊松极值问题和固定素数子集的构造。结论尚待独立审查，强哥德巴赫猜想仍未在此得到证明。
+
 ## 运行
 
 推荐 Windows 10/11 x64、Python 3.10 及以上，图形界面需要 Tkinter。下载代码后在项目目录打开终端，无需安装第三方包或联网。任选一条命令打开中文界面。
