@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="427" viewBox="0 0 940 427" role="img" aria-labelledby="title desc">
+<title id="title">同一右端点，区间变宽后哪种算法更快？</title>
+<desc id="desc">右端点为 10 的 14 次方。分段筛在较窄的四个区间耗时更低，宽度达到三十亿时两次 Gourdon 计数更快。单位为毫秒。</desc>
+<rect width="940" height="427" fill="#f7f9fc" rx="14"/>
+<g font-family="Arial, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" fill="#162741" font-size="17">
+<text x="26" y="38" font-size="22" font-weight="bold">区间宽度与耗时</text>
+<text x="26" y="66" fill="#45576d">右端点 10¹⁴ · 4 线程上限 · 7 次中位数 · 毫秒，越短越快</text>
+<rect x="595" y="25" width="15" height="15" rx="3" fill="#08796f"/><text x="620" y="39">直接分段筛</text>
+<rect x="735" y="25" width="15" height="15" rx="3" fill="#524bb9"/><text x="760" y="39">两次 Gourdon</text>
+<path d="M135 88v301" stroke="#d7e0ea"/><text text-anchor="middle" x="135" y="412" font-size="15" fill="#546678">0</text>
+<path d="M314 88v301" stroke="#d7e0ea"/><text text-anchor="middle" x="314" y="412" font-size="15" fill="#546678">100</text>
+<path d="M493 88v301" stroke="#d7e0ea"/><text text-anchor="middle" x="493" y="412" font-size="15" fill="#546678">200</text>
+<path d="M672 88v301" stroke="#d7e0ea"/><text text-anchor="middle" x="672" y="412" font-size="15" fill="#546678">300</text>
+<path d="M851 88v301" stroke="#d7e0ea"/><text text-anchor="middle" x="851" y="412" font-size="15" fill="#546678">400</text>
+<text text-anchor="end" x="111" y="122" font-weight="bold">100 万</text>
+<rect x="135" y="95" width="13.64" height="16" rx="3" fill="#08796f"/><text x="157.64" y="109" fill="#08796f" font-weight="bold">7.62</text>
+<rect x="135" y="118" width="308.15" height="16" rx="3" fill="#524bb9"/><text x="452.15" y="132" fill="#524bb9" font-weight="bold">172.15</text>
+<text text-anchor="end" x="111" y="182" font-weight="bold">1 亿</text>
+<rect x="135" y="155" width="65.75" height="16" rx="3" fill="#08796f"/><text x="209.75" y="169" fill="#08796f" font-weight="bold">36.73</text>
+<rect x="135" y="178" width="295.47" height="16" rx="3" fill="#524bb9"/><text x="439.47" y="192" fill="#524bb9" font-weight="bold">165.07</text>
+<text text-anchor="end" x="111" y="242" font-weight="bold">3 亿</text>
+<rect x="135" y="215" width="95.59" height="16" rx="3" fill="#08796f"/><text x="239.59" y="229" fill="#08796f" font-weight="bold">53.40</text>
+<rect x="135" y="238" width="270.81" height="16" rx="3" fill="#524bb9"/><text x="414.81" y="252" fill="#524bb9" font-weight="bold">151.29</text>
+<text text-anchor="end" x="111" y="302" font-weight="bold">10 亿</text>
+<rect x="135" y="275" width="240.51" height="16" rx="3" fill="#08796f"/><text x="384.51" y="289" fill="#08796f" font-weight="bold">134.37</text>
+<rect x="135" y="298" width="284.91" height="16" rx="3" fill="#524bb9"/><text x="428.91" y="312" fill="#524bb9" font-weight="bold">159.17</text>
+<text text-anchor="end" x="111" y="362" font-weight="bold">30 亿</text>
+<rect x="135" y="335" width="678.80" height="16" rx="3" fill="#08796f"/><text x="822.80" y="349" fill="#08796f" font-weight="bold">379.22</text>
+<rect x="135" y="358" width="270.90" height="16" rx="3" fill="#524bb9"/><text x="414.90" y="372" fill="#524bb9" font-weight="bold">151.34</text>
+</g>
+</svg>

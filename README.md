@@ -1,13 +1,25 @@
 # 哥德巴赫研究与计算实验 · Prime & Goldbach Lab
 
-[数学研究与证明路线](research/goldbach/README.md) · [计算实验与数据](#计算实验) · [运行程序](#运行)
+[数学研究稿](research/goldbach/README.md) · [哥德巴赫有限验证](#计算实验) · [素数计数性能实验](experiments/prime-counting/README.md) · [离线实验包](experiments/prime-counting/PrimeCounting-Lab.zip) · [Windows 程序](#运行)
+
+| 看哪一部分 | 它回答什么问题？ | 读者能看到什么？ |
+| --- | --- | --- |
+| [数学研究 · 候选定理](research/goldbach/README.md) | 素数分布看起来均匀，能保证每个大偶数都有配对吗？ | 研究稿提出一个保留 **99%** 素数的构造，揭示一类分布检验的局限。尚待独立审查。 |
+| [有限验证 · 找分解](#计算实验) | 在完整素数集合中，4 到 1 亿的偶数能否写成两个素数之和？ | **49,999,999** 个偶数都找到了分解，仅 [3 个](results/goldbach_outliers.csv) 的最小素数加数超过 997。 |
+| [性能实验 · 数素数](experiments/prime-counting/README.md) | 只求区间内有多少个素数，直接筛和两端计数哪个快？ | **区间宽度可以改变胜负。** 同一右端点下，宽 100 万时直接筛快 22.6 倍，宽 30 亿时 Gourdon 快 2.51 倍。 |
 
 > [!IMPORTANT]
-> **候选定理的核心发现**　研究稿提出一种构造，固定保留 99% 的素数，让它们在大量等差数列中仍按预期分布，却让无穷多个偶数的每一组素数分解都落在被删去的 1% 里。
->
-> 这些偶数在完整素数集合里有很多分解。研究稿讨论的是**分布检验的局限**，尚待独立审查。它没有证明或否证强哥德巴赫猜想。
+> **定理与实验的关系**　研究稿要求至少一个加数来自同一个预先选定的素数子集。有限验证允许使用全部素数。性能实验只统计素数个数，不寻找配对。三者都没有证明或否证强哥德巴赫猜想。
 
-**计算实验的实测结果**　从 4 到 1 亿的 49,999,999 个偶数都找到了素数分解。其中只有 [3 个偶数](results/goldbach_outliers.csv) 的最小素数加数超过 997。另一个实验比较不同算法统计素数个数的速度。
+## 素数计数新实验
+
+**算到 10¹⁴，和只查 10¹⁴ 之前的最后 100 万个整数，是两个不同的计算任务。** 在本轮 Linux C++ 测试中，算一次 π(10¹⁴) 时，Gourdon 用了 **77.83 ms**，LMO 用了 **211.10 ms**。查窄区间时，两端各算一次 π 的成本却可能远高于直接筛。
+
+[![固定右端点为 10¹⁴，随区间变宽，分段筛从 7.62 毫秒增加到 379.22 毫秒，两次 Gourdon 计数约为 150 至 172 毫秒。](experiments/prime-counting/intervals.svg)](experiments/prime-counting/README.md)
+
+本次新增了[自动选择程序](experiments/prime-counting/lab/choose.cpp)和 **967 次正式计时**。选择规则在 12 个新测试区间上全部选中较快方法，倒序复测并加入临界样本后选中 **16/18**。这是特定机器、实现和线程设置下的经验结果。
+
+[看实验设计与失误样例](experiments/prime-counting/PrimeCounting-Research.md) · [浏览原始数据](experiments/prime-counting/lab/final/) · [复现实验](experiments/prime-counting/README.md#复现实验)
 
 ## 数学研究
 
@@ -31,7 +43,8 @@
 
 | 实验 | 要回答的问题 | 已记录的结果 |
 | --- | --- | --- |
-| [素数计数](prime_experiment_plus.py) | 只想知道有多少个素数时，能省去多少逐个判定的工作？ | 同机 8 线程预热后计算 π(10¹⁴)，LMO 分段计数耗时中位数为 185.479 ms，Lehmer 为 1,115.524 ms。 |
+| [区间计数 · Linux C++](experiments/prime-counting/README.md) | 如何在分段筛与两次 Gourdon 计数之间选择？ | 33 个不同区间的计数均一致。四线程上限，数据与下面的 Windows 测试分开记录。 |
+| [素数计数 · Windows](prime_experiment_plus.py) | 只想知道有多少个素数时，能省去多少逐个判定的工作？ | 同机 8 线程预热后计算 π(10¹⁴)，LMO 分段计数耗时中位数为 185.479 ms，Lehmer 为 1,115.524 ms。 |
 | [最小素数加数](goldbach_lab.py) | 从小到大试素数，只试到 997 能否覆盖 4 到 1 亿的全部偶数？ | 49,999,999 个偶数全部找到分解。只有 [3 个](results/goldbach_outliers.csv) 需要更大的最小加数，最大为 1,093。 |
 
 **997 是程序切换搜索方法的分界。** 例如 60,119,912 = 1,093 + 60,118,819，所有小于 1,093 的素数都配不成它。继续搜索就能找到这组解。
@@ -39,6 +52,8 @@
 [运行程序](#运行) · [性能记录](#性能记录) · [复核与复跑](#复核与复跑)
 
 ## 运行
+
+本节介绍原有的 Windows 程序。新加入的 C++ 计数实验请看[独立运行说明](experiments/prime-counting/README.md#复现实验)。
 
 推荐 Windows 10/11 x64、Python 3.10 及以上，图形界面需要 Tkinter。下载代码后在项目目录打开终端，无需安装第三方包或联网。任选一条命令打开中文界面。
 
@@ -96,6 +111,8 @@ print(count_primes_in_range(10, 30))  # 6
 
 ## 性能记录
 
+以下为原 Windows 程序的独立测试。[Linux C++ 实验记录](experiments/prime-counting/lab/final/summary.csv)使用了不同的硬件和实现，不能跨表计算加速比。
+
 Windows x64，Intel Core Ultra 5 225H，Python 3.14.6。每组先后顺序交替，表中是各自 3 次耗时的中位数。倍率为基线中位数除以对照方法中位数。不同机器和输入的结果会变化。
 
 | 任务 | 基线 | 对照方法 | 倍率 |
@@ -124,4 +141,4 @@ python benchmark.py prime
 
 ## 许可
 
-[MIT License](LICENSE) © 2026 BaigeLain
+本仓库自编代码采用 [MIT License](LICENSE) © 2026 BaigeLain。离线包中的 primecount 和 primesieve 保留[上游许可与版权声明](experiments/prime-counting/README.md#代码与许可)。

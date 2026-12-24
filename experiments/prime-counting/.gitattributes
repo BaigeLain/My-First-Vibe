@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.csv -text
+*.zip binary
+Makefile text eol=lf
